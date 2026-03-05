@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jefferson Moraes - Página Oficial</title>
+  <style>
+
+    html {
+      background: linear-gradient(135deg,
+        rgba(15, 12, 41, 1) 0%,
+        rgba(48, 43, 99, 1) 50%,
+        rgba(36, 36, 62, 1) 100%);
+      min-height: 100%;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      color: white;
+    }
+
+    /* ===== MENU ===== */
+    table.menu {
+      width: 100%;
+      background-color: rgba(0, 0, 0, 0.55);
+      border-collapse: collapse;
+      backdrop-filter: blur(10px);
+    }
+    table.menu th {
+      text-align: center;
+      padding: 16px 24px;
+    }
+    table.menu th a {
+      color: #e0c8ff;
+      text-decoration: none;
+      display: block;
+      transition: background-color 0.3s;
+      font-size: 0.95em;
+      letter-spacing: 1px;
+    }
+    table.menu th a:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: white;
+    }
+
+    /* ===== HEADER ===== */
+    header#hero {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      padding: 50px 40px 30px;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    #foto-artista {
+      width: 220px;
+      height: 280px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 16px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+
+    #info-artista h1 {
+      font-size: 3.5em;
+      margin: 0 0 8px;
+      color: white;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+      letter-spacing: 3px;
+    }
+
+    #info-artista p {
+      color: #c9b3f5;
+      font-size: 1.1em;
+      margin: 0;
+    }
+
+    /* ===== SEÇÃO MÚSICAS ===== */
+    main#musicas {
+      padding: 20px 40px 60px;
+    }
+
+    main#musicas > h2 {
+      text-align: center;
+      font-size: 1.5em;
+      color: #c9b3f5;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 40px;
+    }
+
+    /* ===== CARDS CONTAINER - centralizado ===== */
+    .cards-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 30px;
+    }
+
+    /* ===== CARD ===== */
+    article.card {
+      background-color: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      border-radius: 20px;
+      padding: 25px;
+      width: 280px;
+      box-shadow: 0 20px 0px rgba(0, 0, 0, 0.15);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    article.card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+    }
+
+    article.card h2 {
+      margin: 0 0 10px 0;
+      font-size: 1.5rem;
+      color: #222;
+      font-weight: 700;
+    }
+
+    article.card p {
+      color: #666;
+      font-size: 1rem;
+      margin: 0 0 20px 0;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* ===== AUDIO WRAPPER - foto de violão como fundo ===== */
+    .audio-wrapper {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 15px 0;
+    }
+
+    .audio-wrapper::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('foto_violao.png');
+      background-size: cover;
+      background-position: center top;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    audio {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 45px;
+      border-radius: 10px;
+      display: block;
+    }
+
+    article.card footer {
+      margin-top: 20px;
+      font-size: 0.8rem;
+      color: #888;
+      border-top: 1px solid #eee;
+      padding-top: 15px;
+      font-style: italic;
+    }
+
+    /* ===== RODAPÉ ===== */
+    footer#rodape {
+      background-color: rgba(0, 0, 0, 0.5);
+      text-align: center;
+      padding: 24px;
+      font-size: 0.8em;
+      color: #aaa;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- MENU -->
+  <table class="menu">
+    <thead>
+      <tr>
+        <th><a href="#">Início</a></th>
+        <th><a href="#">Sobre</a></th>
+        <th><a href="#">Agenda</a></th>
+        <th><a href="#">Músicas</a></th>
+        <th><a href="#">Contatos</a></th>
+      </tr>
+    </thead>
+  </table>
+
+  <!-- HEADER - foto + nome -->
+  <header id="hero">
+    <img id="foto-artista" src="foto_violao.png" alt="Foto do artista Jefferson Moraes">
+    <div id="info-artista">
+      <h1>Jefferson Moraes</h1>
+      <p>♪ Sertanejo Universitário · Brasília, DF</p>
+    </div>
+  </header>
+
+  <!-- CARDS -->
+  <main id="musicas">
+    <h2>🎵 Discografia</h2>
+
+    <div class="cards-container">
+
+      <article class="card" id="card1">
+        <h2>Adoro Amar Você</h2>
+        <p>"Adoro amar você<br>Do jeito que você é<br>Me perco quando te olho<br>E me acho em você"</p>
+        <div class="audio-wrapper">
+          <audio controls>
+            <source src="adoro_amar_voce.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+        <footer>Esta é uma simulação pedagógica. A escolha do artista ocorreu para homenagear uma estrela em ascensão e um dos mais escutados na internet. Todos os direitos das músicas pertencem aos seus respectivos autores.</footer>
+      </article>
+
+      <article class="card" id="card2">
+        <h2>Boto Pra Remexer</h2>
+        <p>"Mexe mexe, quem não chora faz bico<br>Tá doendo, mas é isso<br>Boto pra remexer<br>E você vai ter que aguentar"</p>
+        <div class="audio-wrapper">
+          <audio controls>
+            <source src="boto_pra_remexer.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+        <footer>Esta é uma simulação pedagógica. A escolha do artista ocorreu para homenagear uma estrela em ascensão e um dos mais escutados na internet. Todos os direitos das músicas pertencem aos seus respectivos autores.</footer>
+      </article>
+
+      <article class="card" id="card3">
+        <h2>Beber Com Emergência</h2>
+        <p>"Beber com emergência<br>É o que o coração manda<br>Esquece a aparência<br>Hoje a dor comanda"</p>
+        <div class="audio-wrapper">
+          <audio controls>
+            <source src="beber_com_emergencia.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+        <footer>Esta é uma simulação pedagógica. A escolha do artista ocorreu para homenagear uma estrela em ascensão e um dos mais escutados na internet. Todos os direitos das músicas pertencem aos seus respectivos autores.</footer>
+      </article>
+
+      <article class="card" id="card4">
+        <h2>Amor de Fachada</h2>
+        <p>"Pode ficar despreocupada<br>Não vou ligar se eu te ver<br>Com outro cara<br>Seu amorzinho novo é de fachada"</p>
+        <div class="audio-wrapper">
+          <audio controls>
+            <source src="amor_de_fachada.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+        <footer>Esta é uma simulação pedagógica. A escolha do artista ocorreu para homenagear uma estrela em ascensão e um dos mais escutados na internet. Todos os direitos das músicas pertencem aos seus respectivos autores.</footer>
+      </article>
+
+      <article class="card" id="card5">
+        <h2>Desapegado</h2>
+        <p>"Tô desapegado<br>Não ligo mais pra nada<br>O que passou, passou<br>Virei a página"</p>
+        <div class="audio-wrapper">
+          <audio controls>
+            <source src="desapegado.mp3" type="audio/mpeg">
+          </audio>
+        </div>
+        <footer>Esta é uma simulação pedagógica. A escolha do artista ocorreu para homenagear uma estrela em ascensão e um dos mais escutados na internet. Todos os direitos das músicas pertencem aos seus respectivos autores.</footer>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer id="rodape">
+    <p>&copy; 2025 Jefferson Moraes · Página desenvolvida como atividade acadêmica · CEUB · Desenvolvimento Web</p>
+    <p>Esta é uma simulação pedagógica. A escolha do artista ocorreu para homenagear uma estrela em ascensão e um dos mais escutados na internet. Todos os direitos das músicas pertencem aos seus respectivos autores.</p>
+  </footer>
+
+</body>
+</html>
